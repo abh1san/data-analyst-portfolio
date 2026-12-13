@@ -17,6 +17,16 @@ export default function PageMotion() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
+    // Reduced motion: no movement, just a soft opacity fade so the hero still arrives gently.
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.from(["#hero-h", ".hero .hero__lead", ".hero .btn-row", ".hero .hero__window"], {
+        autoAlpha: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power1.out",
+      });
+    });
+
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       // Reading progress: a thin accent bar under the nav, scrubbed to the whole page.
       gsap.fromTo(
