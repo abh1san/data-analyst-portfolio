@@ -109,8 +109,8 @@ export const education = [
   {
     degree: "Bachelor of Computer Applications",
     school: "Yeldo Mar Baselios College",
-    start: "Jan 2017",
-    end: "Dec 2019",
+    start: "2019",
+    end: "2022",
   },
 ];
 

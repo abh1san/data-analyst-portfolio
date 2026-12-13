@@ -10,7 +10,7 @@ The site is one dark page. Each section uses a data tool as its interface:
 |---|---|
 | Hero | A SQL query window that counts my skills by discipline |
 | Skills | A Jupyter-style notebook. The cells run when you scroll to it, and clicking a bar filters the skills table. |
-| About | "My career, plotted": an animated line chart from 2017 to today |
+| About | "My career, plotted": an animated line chart from 2019 to today |
 | Projects | Small dashboard tiles, each with a chart for its kind of project |
 | Experience | A `git log --graph` of my roles, plus `education.json` and `languages.json` typed out in code editors |
 | Contact | A `contact.sh` terminal that types out my details |

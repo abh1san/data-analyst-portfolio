@@ -18,18 +18,18 @@ const PAD = { l: 40, r: 70, t: 40, b: 50 };
 
 type Step = { x: number; y: number; when: string; title: string; note: string; tone: string };
 
-// x: years since 2017 (0-10), y: 0-1 "what I can do", rising as each step adds a skill set.
+// x: years since 2019 (0-8.6), y: 0-1 "what I can do", rising as each step adds a skill set.
 const STEPS: Step[] = [
-  { x: 0, y: 0.06, when: "Jan 2017", title: "Started a BCA", note: "Yeldo Mar Baselios College. First lines of code.", tone: "var(--c-development)" },
-  { x: 2.95, y: 0.2, when: "Dec 2019", title: "Bachelor of Computer Applications", note: "Graduated with a computer science foundation.", tone: "var(--c-development)" },
-  { x: 5.5, y: 0.38, when: "Jul 2022", title: "MERN developer at Luminar", note: "MongoDB schemas, REST APIs in Node.js and Express.", tone: "var(--c-development)" },
-  { x: 6.7, y: 0.52, when: "Sep 2023", title: "UI/UX designer at LoopZero", note: "User research, Figma prototypes, developer handoff.", tone: "var(--c-design)" },
-  { x: 7.7, y: 0.66, when: "Sep 2024", title: "Moved to Berlin for an MSc", note: "Data Analytics at BSBI: Python, SQL, Power BI.", tone: "var(--c-data)" },
-  { x: 9.7, y: 0.8, when: "Sep 2026", title: "MSc Data Analytics, done", note: "Now a data analyst, looking for my first data team.", tone: "var(--c-data)" },
+  { x: 0, y: 0.06, when: "2019", title: "Started a BCA", note: "Yeldo Mar Baselios College. First lines of code.", tone: "var(--c-development)" },
+  { x: 3, y: 0.22, when: "2022", title: "Bachelor of Computer Applications", note: "Graduated with a computer science foundation.", tone: "var(--c-development)" },
+  { x: 3.55, y: 0.36, when: "Jul 2022", title: "MERN developer at Luminar", note: "MongoDB schemas, REST APIs in Node.js and Express.", tone: "var(--c-development)" },
+  { x: 4.7, y: 0.52, when: "Sep 2023", title: "UI/UX designer at LoopZero", note: "User research, Figma prototypes, developer handoff.", tone: "var(--c-design)" },
+  { x: 5.7, y: 0.66, when: "Sep 2024", title: "Moved to Berlin for an MSc", note: "Data Analytics at BSBI: Python, SQL, Power BI.", tone: "var(--c-data)" },
+  { x: 7.7, y: 0.8, when: "Sep 2026", title: "MSc Data Analytics, done", note: "Now a data analyst, looking for my first data team.", tone: "var(--c-data)" },
 ];
-const NEXT = { x: 10.6, y: 0.97 };
+const NEXT = { x: 8.6, y: 0.97 };
 
-const sx = (x: number) => PAD.l + (x / 10.6) * (W - PAD.l - PAD.r);
+const sx = (x: number) => PAD.l + (x / 8.6) * (W - PAD.l - PAD.r);
 const sy = (y: number) => H - PAD.b - y * (H - PAD.t - PAD.b);
 
 // Smooth line through the steps (Catmull-Rom as cubic Béziers).
@@ -50,7 +50,7 @@ const AREA = `${LINE} L${PTS[PTS.length - 1][0].toFixed(1)},${H - PAD.b} L${PTS[
 const LAST = PTS[PTS.length - 1];
 const NX = sx(NEXT.x);
 const NY = sy(NEXT.y);
-const YEARS = [2017, 2019, 2021, 2023, 2025, 2027];
+const YEARS = [2019, 2021, 2023, 2025, 2027];
 
 export default function CareerChart() {
   const root = useRef<HTMLDivElement>(null);
@@ -81,7 +81,7 @@ export default function CareerChart() {
     <div ref={root} className="cc">
       <p className="cc-label t-label">My career, plotted</p>
       <div className="cc-frame">
-        <svg viewBox={`0 0 ${W} ${H}`} className="cc-svg" role="group" aria-label="Career timeline from 2017 to today">
+        <svg viewBox={`0 0 ${W} ${H}`} className="cc-svg" role="group" aria-label="Career timeline from 2019 to today">
           <defs>
             <linearGradient id="cc-fill" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="var(--c-data)" stopOpacity="0.35" />
@@ -90,7 +90,7 @@ export default function CareerChart() {
           </defs>
 
           {YEARS.map((y) => {
-            const x = sx(y - 2017);
+            const x = sx(y - 2019);
             return (
               <g key={y}>
                 <line x1={x} x2={x} y1={PAD.t - 10} y2={H - PAD.b} className="cc-grid" />
