@@ -52,7 +52,7 @@ const tokens = `:root {
   --ly-scale: 0.98;
 }`;
 
-const guards = `document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)`;
+const guards = `document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500);document.documentElement.classList.add('hero-wait');setTimeout(()=>document.documentElement.classList.remove('hero-wait'),6000)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -75,7 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <link key={href} rel="stylesheet" href={href} />
         ))}
         <style dangerouslySetInnerHTML={{ __html: tokens }} />
-        <Script id="kit-guards" strategy="beforeInteractive">{guards}</Script>
+        {/* plain inline script so it runs before the first paint, not when Next boots */}
+        <script id="kit-guards" dangerouslySetInnerHTML={{ __html: guards }} />
         <link rel="modulepreload" href="/assets/moments/moments.js" />
         <link rel="modulepreload" href="/assets/moments/lib.js" />
         <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />

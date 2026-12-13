@@ -40,6 +40,9 @@
   .q-win__bar .sp ~ span { display: none; }
 }
 
+/* Held hidden from the first paint until the hero entrance starts (see PageMotion heroReady) */
+html.hero-wait main > .hero :is(#hero-h, .hero__lead, .btn-row, .hero__window) { visibility: hidden; }
+
 /* The whole hero fits one screen: the window sizes to its query and result instead of a fixed
    420px card cut by the frame and the fold, and short screens (a 1080p laptop at 125%, a phone
    with its browser bars) tighten the spacing so the answer is always in view as it rises. */

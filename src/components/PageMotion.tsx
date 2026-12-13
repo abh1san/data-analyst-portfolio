@@ -13,6 +13,11 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
   the page stands as written. Transforms are cleared after each reveal so the design
   kit's hover lift on cards and buttons keeps working.
 */
+// The head script holds the hero hidden (html.hero-wait) from the first paint, so a phone that loads
+// this script late never shows the finished hero first. Release it once the entrance has set its
+// starting state; the head script also releases it after 6 s if this never runs.
+const heroReady = () => document.documentElement.classList.remove("hero-wait");
+
 export default function PageMotion() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -25,6 +30,7 @@ export default function PageMotion() {
         stagger: 0.15,
         ease: "power1.out",
       });
+      heroReady();
     });
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -43,6 +49,7 @@ export default function PageMotion() {
         .from(".hero .hero__lead", { y: 24, autoAlpha: 0, duration: 0.7 }, "-=0.55")
         .from(".hero .btn-row > *", { y: 20, autoAlpha: 0, duration: 0.6, stagger: 0.1, clearProps: "transform" }, "-=0.45")
         .from(".hero .hero__window", { y: 90, scale: 0.96, autoAlpha: 0, duration: 1.2, ease: "expo.out", clearProps: "transform" }, "-=0.5");
+      heroReady();
 
       // Section headings rise line by line as they come into view.
       gsap.utils.toArray<HTMLElement>("#skills-h, #projects-h, #experience-h").forEach((el) => {
