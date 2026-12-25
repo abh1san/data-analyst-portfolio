@@ -13,9 +13,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
   analysis, a line for a dashboard, a grid of cells going from messy to clean for data
   cleaning). The charts play when the tiles scroll into view and replay when you hover a
   tile. The charts are decoration (no figures are claimed); the words carry the content.
+  A project with an image gets a full-width tile with the picture in place of the chart.
 */
 type Kind = (typeof projects)[number]["kind"];
-const LABEL: Record<Kind, string> = { analysis: "Analysis", dashboard: "Dashboard", cleaning: "Data cleaning" };
+const LABEL: Record<Kind, string> = { website: "Website", analysis: "Analysis", dashboard: "Dashboard", cleaning: "Data cleaning" };
 
 const BARS = [0.42, 0.66, 0.5, 0.82, 0.6, 0.94, 0.74];
 const LINE = [0.7, 0.62, 0.66, 0.48, 0.52, 0.36, 0.4, 0.22, 0.28, 0.14];
@@ -110,14 +111,21 @@ export default function ProjectCards() {
   return (
     <div ref={root} className="grid pc-grid">
       {projects.map((p) => (
-        <article key={p.title} className="pc span-4">
+        <article key={p.title} className={`pc ${p.image ? "pc--wide" : "span-4"}`}>
           <div className="pc-head">
             <span className="pc-kind">{LABEL[p.kind]}</span>
             {p.placeholder && <span className="pc-badge">Coming soon</span>}
           </div>
-          <div className="pc-viz">
-            <Chart kind={p.kind} />
-          </div>
+          {p.image ? (
+            <div className="pc-shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" />
+            </div>
+          ) : (
+            <div className="pc-viz">
+              <Chart kind={p.kind} />
+            </div>
+          )}
           <h3 className="pc-title">{p.title}</h3>
           <p className="pc-desc">{p.description}</p>
           <ul className="pc-tools" aria-label="Tools">
@@ -129,11 +137,20 @@ export default function ProjectCards() {
               </li>
             ))}
           </ul>
-          {p.link ? (
-            <a className="pc-link" href={p.link} target="_blank" rel="noreferrer">
-              View project <span aria-hidden="true">→</span>
-            </a>
-          ) : null}
+          {(p.link || p.caseStudy) && (
+            <div className="pc-links">
+              {p.link && (
+                <a className="pc-link" href={p.link} target="_blank" rel="noreferrer">
+                  {p.kind === "website" ? "Visit website" : "View project"} <span aria-hidden="true">→</span>
+                </a>
+              )}
+              {p.caseStudy && (
+                <a className="pc-link" href={p.caseStudy} target="_blank" rel="noreferrer">
+                  Case study on Behance <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          )}
         </article>
       ))}
     </div>

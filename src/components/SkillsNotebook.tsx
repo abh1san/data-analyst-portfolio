@@ -30,6 +30,8 @@ const ICON: Record<string, string> = {
   Excel: "xlsx",
   JavaScript: "javascript",
   React: "react",
+  "Next.js": "nextjs-icon",
+  "Tailwind CSS": "tailwindcss-icon",
   Angular: "angular",
   "Node.js": "nodejs",
   Express: "express",

@@ -84,6 +84,18 @@
     "markUrl": "https://www.mongodb.org/"
   },
   {
+    "file": "nextjs-icon.svg",
+    "icon": "logos:nextjs-icon",
+    "name": "Nextjs",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://vercel.com/solutions/nextjs"
+  },
+  {
     "file": "nodejs.svg",
     "icon": "logos:nodejs-icon",
     "name": "Node.js",
@@ -165,6 +177,18 @@
     "licence": "MIT",
     "url": "https://github.com/vscode-icons/vscode-icons",
     "trademark": false
+  },
+  {
+    "file": "tailwindcss-icon.svg",
+    "icon": "logos:tailwindcss-icon",
+    "name": "Tailwindcss",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://tailwindcss.com/"
   },
   {
     "file": "xlsx.svg",

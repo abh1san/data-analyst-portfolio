@@ -202,8 +202,20 @@ main > #projects, main > #experience { height: auto; min-height: 100svh; }
 .pc-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 0; padding: 8px 0 0; list-style: none; }
 .pc-tools li, .gl-tools li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 99px; background: #22262e; font-size: 14px; color: #fff; }
 .pc-tools img, .gl-tools img { width: 20px; height: 20px; }
-.pc-link { align-self: start; color: #fff; font-weight: 500; }
+.pc-links { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.pc-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #fff; font-weight: 500; }
+.pc-shot { overflow: hidden; border-radius: 12px; border: 1px solid rgb(255 255 255 / .06); }
+.pc-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+.pc:hover .pc-shot img { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) { .pc-shot img { transition: none; } .pc:hover .pc-shot img { transform: none; } }
 @media (max-width: 1023px) { .pc-grid > .pc { grid-column: span 12; } }
+/* Wide tile (a project with an image): picture left, words right */
+@media (min-width: 1024px) {
+  .pc--wide { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr auto auto auto; column-gap: 32px; }
+  .pc--wide > * { grid-column: 2; }
+  .pc--wide > .pc-shot { grid-column: 1; grid-row: 1 / -1; }
+  .pc--wide > .pc-title { align-self: end; font-size: 28px; line-height: 1.2; }
+}
 
 /* Work experience as a git log (GitLog.tsx) */
 .gl { margin-top: var(--s-7); }

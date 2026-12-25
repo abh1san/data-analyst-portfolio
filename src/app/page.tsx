@@ -101,7 +101,7 @@ export default function Home() {
               <div
                 className="hero__window frame--lit"
                 role="img"
-                aria-label="A SQL query that counts Abhijith's skills by discipline: development 7, data 6, design 5"
+                aria-label="A SQL query that counts Abhijith's skills by discipline: development 9, data 6, design 5"
               >
                 <div className="ly-piece q-win" aria-hidden="true">
                   <div className="q-win__bar">
@@ -142,10 +142,10 @@ export default function Home() {
                         <tbody>
                           <tr data-step>
                             <td>
-                              <span className="q-bar" style={{ width: 70, background: "var(--c-development)" }} />
+                              <span className="q-bar" style={{ width: 90, background: "var(--c-development)" }} />
                               Development
                             </td>
-                            <td>7</td>
+                            <td>9</td>
                           </tr>
                           <tr data-step>
                             <td>
@@ -175,7 +175,7 @@ export default function Home() {
           <div className="wrap">
             <div className="grid">
               <h2 id="skills-h" className="span-5">
-                Python, SQL, Power BI and 15 more skills
+                Python, SQL, Power BI and 17 more skills
               </h2>
               <p className="span-6 start-7 t-lead">
                 Data is what I do now. Development and design are where I come from. Click a bar to
@@ -206,7 +206,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="projects-h">
-                Data analytics projects. <span className="muted">Analysis, dashboards and data cleaning.</span>
+                Projects. <span className="muted">A live website, with data analytics work on the way.</span>
               </h2>
             </div>
             <ProjectCards />

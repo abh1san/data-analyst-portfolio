@@ -34,7 +34,7 @@ export const disciplines: Record<
   },
   development: {
     label: "Development",
-    skills: ["JavaScript", "React", "Angular", "Node.js", "Express", "MongoDB", "Git"],
+    skills: ["JavaScript", "React", "Next.js", "Tailwind CSS", "Angular", "Node.js", "Express", "MongoDB", "Git"],
     icons: ["javascript", "react", "nodejs", "mongodb", "git"],
   },
   design: {
@@ -115,17 +115,38 @@ export const education = [
   },
 ];
 
-// Placeholders: replace each with a real project (title, what you found, tools, link)
-// and set placeholder: false.
+// A project with an image gets a full-width tile. Placeholders: replace each with a real
+// project (title, what you found, tools, link) and set placeholder: false.
 // kind picks the little chart on the card: analysis = bars, dashboard = line, cleaning = cell grid.
 export const projects: {
-  kind: "analysis" | "dashboard" | "cleaning";
+  kind: "website" | "analysis" | "dashboard" | "cleaning";
   title: string;
   description: string;
   tools: { icon: string; name: string }[];
+  image?: { src: string; alt: string; width: number; height: number };
   link?: string;
+  caseStudy?: string;
   placeholder: boolean;
 }[] = [
+  {
+    kind: "website",
+    title: "Mindshell: a quiet website for a psychologist",
+    description:
+      "I designed and built this website for an online psychology practice. Visitors can learn what a session is like and book one without having to explain why.",
+    tools: [
+      { icon: "nextjs-icon", name: "Next.js" },
+      { icon: "tailwindcss-icon", name: "Tailwind CSS" },
+    ],
+    image: {
+      src: "/assets/projects/mindshell.webp",
+      alt: "Mindshell home page: the heading “A quiet place to talk things through” beside a photo of a table with flowers by an open window",
+      width: 1440,
+      height: 870,
+    },
+    link: "https://mindshell.co.in",
+    caseStudy: "https://www.behance.net/gallery/260444281/Mindshell-a-quiet-website-for-a-psychologist",
+    placeholder: false,
+  },
   {
     kind: "analysis",
     title: "Analysis project title",

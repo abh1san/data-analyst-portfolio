@@ -76,14 +76,16 @@ Each tile comes from one entry in the `projects` array:
 
 ```ts
 {
-  kind: "dashboard",            // "analysis" | "dashboard" | "cleaning": picks the tile's mini chart
+  kind: "dashboard",            // "analysis" | "dashboard" | "cleaning" picks the mini chart; "website" needs an image
   title: "Berlin rent prices 2020–2026",
   description: "Who it's for, the data you used and what you found, in one or two sentences.",
   tools: [
     { icon: "power-bi", name: "Power BI" },
     { icon: "sql", name: "SQL" },
   ],
+  image: { src: "/assets/projects/rent.webp", alt: "...", width: 1440, height: 870 }, // optional: full-width tile with a picture
   link: "https://github.com/...", // optional: adds a "View project" link
+  caseStudy: "https://www.behance.net/...", // optional: adds a "Case study on Behance" link
   placeholder: false,             // true shows a "Coming soon" badge
 }
 ```
@@ -92,7 +94,7 @@ Each tile comes from one entry in the `projects` array:
 
 ### Add a skill
 
-Add it under the right group in `disciplines`. The notebook's bar chart and table update on their own. The skills heading in `src/app/page.tsx` ("Python, SQL, Power BI and 15 more skills") states a count, so update that number by hand.
+Add it under the right group in `disciplines`. The notebook's bar chart and table update on their own. The skills heading in `src/app/page.tsx` ("Python, SQL, Power BI and 17 more skills") and the hero's SQL result state counts, so update those numbers by hand.
 
 ## Deploy
 
