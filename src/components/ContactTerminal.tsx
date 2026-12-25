@@ -104,6 +104,9 @@ export default function ContactTerminal() {
           <a className="tm-btn" href={profile.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <a className="tm-btn" href={profile.behance} target="_blank" rel="noreferrer">
+            Behance
+          </a>
         </div>
         <p className="tm-row tm-last" aria-hidden="true">
           <span className="tm-prompt">{PROMPT}</span> <span className="tm-caret" />

@@ -254,6 +254,7 @@ export default function Home() {
             <div className="sb-group">
               <a className="sb-item" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
               <a className="sb-item" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a className="sb-item" href={profile.behance} target="_blank" rel="noreferrer">Behance</a>
               <a className="sb-item sb-top" href="#top">Back to top</a>
             </div>
           </div>

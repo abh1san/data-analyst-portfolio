@@ -9,6 +9,7 @@ export const profile = {
   email: "abhijithsankar96@gmail.com",
   linkedin: "https://www.linkedin.com/in/abhijith-sankar-81a21924a/",
   github: "https://github.com/abh1san",
+  behance: "https://www.behance.net/abhijithsankar",
   intro:
     "Data analyst in Berlin. I came to data from UI/UX design and full-stack development, so I care about what the numbers mean and about how people will read them.",
   summary: [
