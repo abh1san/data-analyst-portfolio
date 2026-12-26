@@ -130,9 +130,9 @@ export const projects: {
 }[] = [
   {
     kind: "website",
-    title: "Mindshell: a quiet website for a psychologist",
+    title: "Mindshell: booking a psychologist, made calmer",
     description:
-      "I designed and built this website for an online psychology practice. Visitors can learn what a session is like and book one without having to explain why.",
+      "A live website for an online practice in India. I designed it, built it and put it online.",
     tools: [
       { icon: "nextjs-icon", name: "Next.js" },
       { icon: "tailwindcss-icon", name: "Tailwind CSS" },
